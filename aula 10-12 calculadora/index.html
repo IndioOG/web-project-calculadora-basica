@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <form onsubmit="enviarDados(event)">
+        <input type="number" id="number1-input" placeholder="Número 1">
+
+        <select id="operador-input">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+        </select>
+
+        <input type="number" id="number2-input" placeholder="Número 2">
+
+        <button type="submit">Calcular</button>
+    </form>
+
+    <p id="resultado"></p>
+
+</body>
+
+<script>
+    function enviarDados(event) {
+        event.preventDefault();
+
+        const num1 = Number(document.getElementById('number1-input').value);
+        const num2 = Number(document.getElementById('number2-input').value);
+        const operador = document.getElementById('operador-input').value;
+
+        if (operador === "+") {
+            alert(num1 + num2);
+        }
+        else if (operador === "-") {
+            alert(num1 - num2);
+        }
+        else if (operador === "*") {
+            alert(num1 * num2);
+        }
+        else if (operador === "/") {
+            if (num2 === 0) {
+                alert("Não é possível dividir por zero!");
+            }
+            alert(num1 / num2);
+
+        }
+        else {
+            alert("Operador inválido!");
+        }
+
+    }
+
+</script>
+
+</html>
